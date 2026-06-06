@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汐善·Seaside — 美人鱼餐吧</title>
+    <meta name="description" content="汐善·Seaside，深圳大鹏海边美人鱼主题餐吧。日落海景、港风美食、停车方便。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ========== Reset & Variables ========== */
+        :root {
+            --bg: #F9F7F2;
+            --bg-card: #FFFFFF;
+            --text: #2C2C2C;
+            --text-light: #6B6B6B;
+            --text-muted: #999;
+            --navy: #1B3A4B;
+            --navy-light: #2A5568;
+            --gold: #B8944B;
+            --gold-light: #D4B86A;
+            --gold-pale: #F0E6D2;
+            --cream: #F5F0E8;
+            --border: #E5DDD0;
+            --radius: 12px;
+            --radius-sm: 6px;
+            --shadow: 0 2px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+            --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+            --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-display: 'Cormorant Garamond', 'Georgia', serif;
+            --max-width: 1200px;
+            --section-gap: 100px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== Typography ========== */
+        h1, h2, h3, .serif {
+            font-family: var(--font-serif);
+            font-weight: 600;
+        }
+
+        .display {
+            font-family: var(--font-display);
+            font-style: italic;
+            letter-spacing: 0.04em;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+            text-transform: lowercase;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: var(--navy);
+            margin-bottom: 16px;
+            letter-spacing: 0.04em;
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            max-width: 520px;
+        }
+
+        /* ========== Layout ========== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: var(--section-gap) 0;
+        }
+
+        /* ========== Navbar ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 18px 0;
+            transition: all 0.35s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(249, 247, 242, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 0;
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.06em;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+            transition: all 0.35s ease;
+            text-decoration: none;
+        }
+
+        .nav.scrolled .nav-logo {
+            color: var(--navy);
+            text-shadow: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            transition: color 0.25s;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav.scrolled .nav-links a {
+            color: var(--text);
+            text-shadow: none;
+        }
+
+        .nav-links a:hover { color: var(--gold-light); }
+        .nav.scrolled .nav-links a:hover { color: var(--gold); }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .nav.scrolled .nav-toggle span { background: var(--navy); }
+
+        /* ========== Hero ========== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55);
+            transform: scale(1.05);
+            animation: heroZoom 8s ease-out forwards;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1.15); }
+            to { transform: scale(1.05); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(27,58,75,0.15) 0%,
+                rgba(27,58,75,0.25) 40%,
+                rgba(27,58,75,0.55) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 0 24px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.05rem;
+            letter-spacing: 0.12em;
+            border: 1px solid rgba(255,255,255,0.45);
+            padding: 8px 28px;
+            border-radius: 50px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(4px);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .hero-content .hero-sub {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            letter-spacing: 0.1em;
+            opacity: 0.85;
+            margin-bottom: 36px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 14px 40px;
+            border-radius: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .hero-cta:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(6px); }
+        }
+
+        .hero-scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0));
+        }
+
+        /* ========== About ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 280px 200px;
+            gap: 12px;
+        }
+
+        .about-images .img-main {
+            grid-column: 1 / -1;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .about-images .img-sub {
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .about-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-images .img-wrap:hover img {
+            transform: scale(1.04);
+        }
+
+        .about-text .highlight-list {
+            list-style: none;
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .highlight-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .highlight-list .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gold-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* ========== Menu ========== */
+        .menu-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.35s;
+            cursor: default;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.06);
+        }
+
+        .menu-card-body {
+            padding: 20px 22px;
+        }
+
+        .menu-card-body h3 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .menu-card-body .en-name {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+
+        .menu-card-body .price {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.02em;
+        }
+
+        .menu-card-body .price span {
+            font-size: 0.7rem;
+            font-family: var(--font-sans);
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* ========== Highlights ========== */
+        .highlights {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+        }
+
+        .highlights .section-label { color: var(--gold-light); }
+        .highlights .section-title { color: white; }
+        .highlights .section-desc { color: rgba(255,255,255,0.65); margin: 0 auto; }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-top: 56px;
+        }
+
+        .highlight-card {
+            padding: 32px 24px;
+        }
+
+        .highlight-card .hl-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .highlight-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .highlight-card p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        /* ========== Reservation ========== */
+        .reservation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .reservation-form {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.25s, box-shadow 0.25s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(184,148,75,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-submit {
+            display: inline-block;
+            width: 100%;
+            padding: 14px 32px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--navy-light);
+        }
+
+        .btn-submit:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .form-feedback {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+        }
+
+        .form-feedback.success {
+            display: block;
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .form-feedback.error {
+            display: block;
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .reservation-info {
+            padding-top: 20px;
+        }
+
+        .reservation-info .info-block {
+            margin-bottom: 32px;
+        }
+
+        .reservation-info .info-block h4 {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .reservation-info .info-block p {
+            color: var(--text-light);
+            font-size: 0.92rem;
+            line-height: 1.8;
+        }
+
+        .reservation-info .info-block p strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.6);
+            padding: 60px 0 32px;
+            font-size: 0.88rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer h4 {
+            color: white;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .footer .brand-name {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .footer .brand-sub {
+            font-family: var(--font-display);
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .footer a:hover { color: var(--gold-light); }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* ========== Back to Top ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 99;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ========== Mobile ========== */
+        @media (max-width: 768px) {
+            :root { --section-gap: 64px; }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                background: var(--bg);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 24px;
+                transition: right 0.35s;
+                box-shadow: -4px 0 24px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.open { right: 0; }
+            .nav-links a { color: var(--text) !important; text-shadow: none !important; }
+
+            .nav-toggle { display: flex; }
+
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .about-images { grid-template-rows: 200px 140px; }
+
+            .menu-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
+            .highlights-grid { grid-template-columns: 1fr; gap: 24px; }
+
+            .reservation-grid { grid-template-columns: 1fr; gap: 32px; }
+            .reservation-form { padding: 28px 20px; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== Navbar ==================== -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">汐善·Seaside</a>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" data-nav>关于</a></li>
+            <li><a href="#menu" data-nav>菜单</a></li>
+            <li><a href="#highlights" data-nav>特色</a></li>
+            <li><a href="#reservation" data-nav>预约</a></li>
+            <li><a href="#contact" data-nav>联系</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero" id="home">
+    <div class="hero-bg">
+        <img src="images/07-cover.jpg" alt="汐善·Seaside 外观">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-tag">since 2025 · 深圳大鹏</p>
+        <h1>汐善·Seaside</h1>
+        <p class="hero-sub">美人鱼餐吧 · mermaid bistro</p>
+        <a href="#reservation" class="hero-cta">预 约 座 位</a>
+    </div>
+    <div class="hero-scroll">
+        <span>SCROLL</span>
+        <div class="hero-scroll-line"></div>
+    </div>
+</section>
+
+<!-- ==================== About ==================== -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-images">
+                <div class="img-main img-wrap">
+                    <img src="images/05-waiguan1.jpg" alt="汐善餐吧环境">
+                </div>
+                <div class="img-sub img-wrap">
+                    <img src="images/06-waiguan2.jpg" alt="汐善餐吧外观">
+                </div>
+                <div class="img-sub img-wrap">
+                    <img src="images/04-xiaochipan.jpg" alt="美食出品">
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="section-label">about</span>
+                <h2 class="section-title">海边，日落，美人鱼</h2>
+                <p class="section-desc">
+                    汐善·Seaside 坐落于深圳大鹏南澳海边，是一间以「美人鱼」为主题的海岸餐吧。
+                    我们相信一顿好的餐食不止于味觉——海风的咸、日落的暖、浪声的节奏，都是餐桌的一部分。
+                </p>
+                <p class="section-desc" style="margin-top:12px;">
+                    从下午到夜晚，这里可以是你的海边客厅。
+                    和朋友小聚、一个人看海、或者约上重要的人看一场日落，汐善都在这里。
+                </p>
+                <ul class="highlight-list">
+                    <li>
+                        <span class="icon">🌅</span>
+                        <span><strong>绝美日落</strong> — 深圳最西端海景，黄昏时分美不胜收</span>
+                    </li>
+                    <li>
+                        <span class="icon">🅿️</span>
+                        <span><strong>免费停车</strong> — 车位充足，自驾无忧</span>
+                    </li>
+                    <li>
+                        <span class="icon">🐚</span>
+                        <span><strong>美人鱼主题</strong> — 独特的海岸用餐体验</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Menu ==================== -->
+<section id="menu">
+    <div class="container">
+        <div class="menu-header">
+            <span class="section-label">menu</span>
+            <h2 class="section-title">人气菜品</h2>
+            <p class="section-desc" style="margin:0 auto;">用心挑选，大海与陆地的味道</p>
+        </div>
+        <div class="menu-grid">
+
+            <!-- 葡萄冰椰 -->
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="images/01-pupubingxie.jpg" alt="葡萄冰椰" loading="lazy">
+                </div>
+                <div class="menu-card-body">
+                    <h3>葡萄冰椰</h3>
+                    <p class="en-name">grape & coconut freeze</p>
+                    <p class="price">&yen;28 <span>CNY</span></p>
+                </div>
+            </div>
+
+            <!-- 香蒜吮指翅中 -->
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="images/02-chizhong.jpg" alt="香蒜吮指翅中" loading="lazy">
+                </div>
+                <div class="menu-card-body">
+                    <h3>香蒜吮指翅中</h3>
+                    <p class="en-name">garlic chicken wings</p>
+                    <p class="price">&yen;58 <span>CNY</span></p>
+                </div>
+            </div>
+
+            <!-- 黑松露奶油培根 -->
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="images/03-peigen.jpg" alt="黑松露奶油培根" loading="lazy">
+                </div>
+                <div class="menu-card-body">
+                    <h3>黑松露奶油培根</h3>
+                    <p class="en-name">truffle cream bacon pasta</p>
+                    <p class="price">&yen;48 <span>CNY</span></p>
+                </div>
+            </div>
+
+            <!-- 小吃拼盘 -->
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="images/04-xiaochipan.jpg" alt="小吃拼盘" loading="lazy">
+                </div>
+                <div class="menu-card-body">
+                    <h3>小吃拼盘</h3>
+                    <p class="en-name">snack platter</p>
+                    <p class="price">&yen;68 <span>CNY</span></p>
+                </div>
+            </div>
+
+            <!-- 小吃套餐 -->
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="images/08-xiaochitaocan.jpg" alt="小吃套餐" loading="lazy">
+                </div>
+                <div class="menu-card-body">
+                    <h3>小吃套餐</h3>
+                    <p class="en-name">snack combo</p>
+                    <p class="price">&yen;66 <span>CNY</span></p>
+                </div>
+            </div>
+
+            <!-- 单人牛排套餐 -->
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="images/09-niupai.jpg" alt="单人牛排套餐" loading="lazy">
+                </div>
+                <div class="menu-card-body">
+                    <h3>单人牛排套餐</h3>
+                    <p class="en-name">steak set for one</p>
+                    <p class="price">&yen;98 <span>CNY</span></p>
+                </div>
+            </div>
+
+            <!-- 菠萝虾仁炒饭 -->
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="images/10-boluochaofan.jpg" alt="菠萝虾仁炒饭" loading="lazy">
+                </div>
+                <div class="menu-card-body">
+                    <h3>菠萝虾仁炒饭</h3>
+                    <p class="en-name">pineapple shrimp fried rice</p>
+                    <p class="price">&yen;78 <span>CNY</span></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Highlights ==================== -->
+<section class="highlights" id="highlights">
+    <div class="container">
+        <span class="section-label">why us</span>
+        <h2 class="section-title">不止是一顿饭</h2>
+        <p class="section-desc">汐善想要给你的，是整段海边时光</p>
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <div class="hl-icon">🌅</div>
+                <h3>落日景观位</h3>
+                <p>面朝大海，黄昏时分整片天空都是你的。建议下午 5 点入座，亲眼见证大鹏最美的日落。</p>
+            </div>
+            <div class="highlight-card">
+                <div class="hl-icon">🍽️</div>
+                <h3>融合海岸料理</h3>
+                <p>从轻食到正餐，从特色饮品到甜品，每一道都带着海风的味道。好看，也好吃。</p>
+            </div>
+            <div class="highlight-card">
+                <div class="hl-icon">🅿️</div>
+                <h3>轻松到店</h3>
+                <p>导航直达，停车位充足且免费。不用为找车位烦恼，下车就是海边。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Reservation ==================== -->
+<section id="reservation">
+    <div class="container">
+        <div class="reservation-grid">
+            <div>
+                <span class="section-label">reservation</span>
+                <h2 class="section-title">预约座位</h2>
+                <p class="section-desc">
+                    日落时分座位有限，建议提前预约。
+                    提交后我们会尽快确认，如有特殊需求请在备注中说明。
+                </p>
+
+                <form class="reservation-form" id="bookingForm" style="margin-top:32px;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>您的姓名 *</label>
+                            <input type="text" name="name" placeholder="请输入姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>联系电话 *</label>
+                            <input type="tel" name="phone" placeholder="请输入电话" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>预约日期 *</label>
+                            <input type="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>预约时间 *</label>
+                            <select name="time" required>
+                                <option value="">请选择时间</option>
+                                <option value="09:00">09:00</option>
+                                <option value="09:30">09:30</option>
+                                <option value="10:00">10:00</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:00">11:00</option>
+                                <option value="11:30">11:30</option>
+                                <option value="12:00">12:00</option>
+                                <option value="12:30">12:30</option>
+                                <option value="13:00">13:00</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="14:30">14:30</option>
+                                <option value="15:00">15:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="16:30">16:30</option>
+                                <option value="17:00">17:00</option>
+                                <option value="17:30">17:30</option>
+                                <option value="18:00">18:00</option>
+                                <option value="18:30">18:30</option>
+                                <option value="19:00">19:00</option>
+                                <option value="19:30">19:30</option>
+                                <option value="20:00">20:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>用餐人数 *</label>
+                            <select name="guests" required>
+                                <option value="">请选择人数</option>
+                                <option value="1">1 人</option>
+                                <option value="2">2 人</option>
+                                <option value="3">3 人</option>
+                                <option value="4">4 人</option>
+                                <option value="5">5 人</option>
+                                <option value="6">6 人</option>
+                                <option value="7">7 人</option>
+                                <option value="8+">8 人以上</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>预约类型</label>
+                            <select name="type">
+                                <option value="normal">普通用餐</option>
+                                <option value="sunset">日落景观位</option>
+                                <option value="group">团体聚餐</option>
+                                <option value="special">特别活动</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>备注（选填）</label>
+                        <textarea name="message" placeholder="如有过敏食材、特殊座位需求、庆祝生日等，请在此说明"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="submitBtn">提 交 预 约</button>
+                    <div class="form-feedback" id="formFeedback"></div>
+                </form>
+            </div>
+
+            <div class="reservation-info">
+                <div class="info-block">
+                    <h4>🕘 营业时间</h4>
+                    <p>每日 <strong>9:00 — 21:00</strong></p>
+                    <p style="color:var(--gold);font-size:0.85rem;margin-top:4px;">
+                        ※ 日落景观位建议 16:30-17:00 到达
+                    </p>
+                </div>
+                <div class="info-block">
+                    <h4>📍 地址</h4>
+                    <p>深圳市龙岗区大鹏新区<br>南澳街道下企沙55-1号</p>
+                </div>
+                <div class="info-block">
+                    <h4>💡 预约须知</h4>
+                    <p style="font-size:0.85rem;line-height:1.8;">
+                        · 预约保留 <strong>15 分钟</strong>，请准时到达<br>
+                        · 如需取消，请提前 <strong>2 小时</strong> 通知<br>
+                        · 8 人以上团体请提前 <strong>1 天</strong> 预约<br>
+                        · 携带宠物可备注，我们尽量安排户外位
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="brand-name">汐善·Seaside</div>
+                <div class="brand-sub">美人鱼餐吧 · mermaid bistro</div>
+                <p>深圳海边最美的日落餐吧。<br>等你来，和海风一起用餐。</p>
+            </div>
+            <div>
+                <h4>导航</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#menu">菜品菜单</a></li>
+                    <li><a href="#highlights">特色体验</a></li>
+                    <li><a href="#reservation">预约座位</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>找到我们</h4>
+                <ul class="footer-links">
+                    <li>📍 深圳大鹏南澳下企沙55-1号</li>
+                    <li>🕘 每天 9:00 — 21:00</li>
+                    <li>🅿️ 免费停车</li>
+                    <li>🌅 日落时间约 17:30-19:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 汐善·Seaside. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+
+<!-- ==================== JavaScript ==================== -->
+<script>
+    // --- Navbar scroll effect ---
+    const nav = document.getElementById('nav');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+
+        if (scrollY > 80) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+
+        if (scrollY > 600) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+
+    // --- Mobile nav toggle ---
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+
+    // Close mobile nav when clicking a link
+    document.querySelectorAll('[data-nav]').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // --- Back to top ---
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- Smooth scroll for anchor links ---
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const navHeight = nav.offsetHeight + 16;
+                const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // --- Reservation form ---
+    const form = document.getElementById('bookingForm');
+    const feedback = document.getElementById('formFeedback');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = '提交中...';
+        feedback.className = 'form-feedback';
+        feedback.style.display = 'none';
+
+        const data = new FormData(form);
+        const payload = {
+            name: data.get('name'),
+            phone: data.get('phone'),
+            date: data.get('date'),
+            time: data.get('time'),
+            guests: data.get('guests'),
+            type: data.get('type'),
+            message: data.get('message') || '无',
+        };
+
+        // === 预约处理方式 ===
+        // 方式一（推荐）：Formspree — 免费，提交后发到你邮箱
+        //   1. 去 https://formspree.io 注册
+        //   2. 创建一个 Form，获得一个 form ID
+        //   3. 把下面的 FORMSPREE_ID 替换成你的 ID
+        //   4. 取消下面这段代码的注释，删掉模拟提交的代码
+
+        // 方式二（当前）：模拟提交 — 本地演示用
+        //   上线前记得替换成 Formspree 或你自己的后端
+
+        // --- 方式一：Formspree（上线后使用）---
+        // const FORMSPREE_ID = '你的FORM_ID';
+        // try {
+        //     const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        //         method: 'POST',
+        //         headers: { 'Content-Type': 'application/json' },
+        //         body: JSON.stringify(payload),
+        //     });
+        //     if (res.ok) {
+        //         feedback.className = 'form-feedback success';
+        //         feedback.textContent = '预约已提交成功！我们会尽快与您联系确认。';
+        //         feedback.style.display = 'block';
+        //         form.reset();
+        //     } else {
+        //         throw new Error('Network error');
+        //     }
+        // } catch (err) {
+        //     feedback.className = 'form-feedback error';
+        //     feedback.textContent = '提交失败，请拨打电话预约。';
+        //     feedback.style.display = 'block';
+        // }
+
+        // --- 方式二：模拟提交（当前演示用，上线后请替换）---
+        setTimeout(() => {
+            feedback.className = 'form-feedback success';
+            feedback.textContent = '✅ 预约演示成功！\n\n上线后这里会真正发送到餐厅。\n现在请参考下方说明接入 Formspree（免费）。';
+            feedback.style.display = 'block';
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = '提 交 预 约';
+        }, 600);
+    });
+
+    // --- Set min date to today ---
+    const dateInput = document.querySelector('input[type="date"]');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    }
+</script>
+
+</body>
+</html>
